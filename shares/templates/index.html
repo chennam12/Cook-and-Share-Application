@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Include AOS styles in your header -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+    body {
+        background-image: url('https://static.wixstatic.com/media/57b89c_63b0b95668fd443faa69bd80161c6ba7~mv2.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.3);
+        z-index: -1;
+    }
+
+</style>
+
+<div class="overlay"></div>
+<div class="container my-2">
+    <div class="content-wrapper">
+        <!-- Section: Introduction -->
+        <section class="mb-5">
+            <h2 class="h1-responsive font-weight-bold text-center my-5 text-white" data-aos="fade-up">
+                Bringing People Together with Cook & Share
+            </h2>
+            <p class="lead grey-text text-center w-responsive mx-auto mb-5 text-white" data-aos="fade-up">
+                Welcome to Cook & Share, the ultimate platform for food enthusiasts to discover, share, and try amazing
+                recipes from a community that loves cooking just as much as you do. Whether you're a beginner or an
+                experienced chef, there's something for everyone!
+            </p>
+
+            <!-- White Cards Section -->
+            <div class="card-wrapper d-flex justify-content-between flex-wrap">
+                <!-- Card 1 -->
+                <div class="card col-md-3 bg-white text-dark shadow-sm mx-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="">
+                        <img class="card-img-top" style="height: 300px;"
+                            src="https://media.30seconds.com/tip/lg/Submit-Your-Recipes-to-30Seconds-How-to-Share-Your-Favorit-21089-4faef85b07-1616429902.jpg"
+                            alt="Recipe Example">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="font-weight-bold">Delicious Appetizers</h5>
+                        <p class="card-text">Discover amazing appetizer recipes to start your meal off right!</p>
+                    </div>
+                </div>
+            
+                <!-- Card 2 -->
+                <div class="card col-md-3 bg-white text-dark shadow-sm mx-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="">
+                        <img class="card-img-top" style="height: 300px;" src="https://healthylittlepeach.com/wp-content/uploads/2022/03/Healthy-Cobb-Salad-3.jpg" alt="Recipe Example">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="font-weight-bold">Healthy Salads</h5>
+                        <p class="card-text">Learn to make healthy and flavorful salads that everyone will love.</p>
+                    </div>
+                </div>
+            
+                <!-- Card 3 -->
+                <div class="card col-md-3 bg-white text-dark shadow-sm mx-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="">
+                        <img class="card-img-top" style="height: 300px;" src="https://www.tasteofhome.com/wp-content/uploads/2018/01/Three-Layer-Chocolate-Ganache-Cake_EXPS_MRRA20_60144_B01_15_1b.jpg" alt="Recipe Example">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="font-weight-bold">Decadent Desserts</h5>
+                        <p class="card-text">Indulge in delightful desserts perfect for any occasion.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Section: Icons and Cards -->
+        <section class="mb-5">
+            <h2 class="h1-responsive font-weight-bold text-center my-5 text-white" data-aos="fade-up">Features & Benefits</h2>
+            <div class="row text-center">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card py-4">
+                        <i class="fas fa-utensils fa-3x mb-3 text-primary"></i>
+                        <h5>Share Recipes</h5>
+                        <p>Upload, share recipes with a community of food lovers.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card py-4">
+                        <i class="fas fa-video fa-3x mb-3 text-primary"></i>
+                        <h5>Video Tutorials</h5>
+                        <p>Learn cooking techniques with step-by-step video guides.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card py-4">
+                        <i class="fas fa-star fa-3x mb-3 text-primary"></i>
+                        <h5>Rate & Review</h5>
+                        <p>Rate recipes and help others find the best options.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Alternating Image and Content -->
+        <section class="mb-5">
+<!-- Image Left, Content Right -->
+<div class="row align-items-center mb-5" data-aos="fade-right">
+    <div class="col-md-6">
+        <img src="https://t3.ftcdn.net/jpg/05/94/82/16/360_F_594821637_Rzb8t6sMmPQBylvBX1Kme9sgB0pcoeyi.jpg"
+            class="img-fluid rounded shadow-sm" alt="Feature">
+    </div>
+    <div class="col-md-6 text-white">
+        <h3>Explore Global Cuisines</h3>
+        <p>
+            Cook & Share brings you recipes from around the globe, allowing you to dive into diverse flavors and cooking
+            styles.
+            Whether you're craving spicy Mexican dishes, rich Italian pastas, or aromatic Indian curries, our platform
+            connects you to recipes that expand your culinary horizons.
+            Each recipe comes with detailed instructions and cultural context, helping you not only cook delicious meals
+            but also learn about the traditions behind them.
+        </p>
+        <p>
+            Start your journey into global cuisines today and surprise your friends and family with dishes they've never
+            tried before.
+        </p>
+    </div>
+</div>
+
+<!-- Content Left, Image Right -->
+<div class="row align-items-center" data-aos="fade-left">
+    <div class="order-md-2 col-md-6">
+        <img src="https://images.ctfassets.net/9htf9uzhsn4z/1hK3ZIrRR6FzbT66UMSCxt/e6586e4ed60078f39c5918104d2351ba/lulu-create-cookbooks-og-image.jpg"
+            class="img-fluid rounded shadow-sm" alt="Feature">
+    </div>
+    <div class="col-md-6 text-white order-md-1">
+        <h3>Build Your Recipe Book</h3>
+        <p>
+            With Cook & Share, you can save your favorite recipes and curate your very own personalized recipe book.
+            Organize recipes by categories such as appetizers, main courses, desserts, or even dietary preferences like
+            vegan or gluten-free.
+            Add notes and adjustments to recipes, creating a unique collection tailored to your taste and cooking style.
+        </p>
+        <p>
+            Share your recipe book with friends and family or keep it private as your own secret trove of culinary
+            treasures.
+            This feature is perfect for creating a family heirloom cookbook or simply keeping your kitchen adventures
+            organized.
+        </p>
+    </div>
+</div>
+
+        </section>
+    </div>
+</div>
+
+<!-- Include AOS script -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 1200, // Animation duration
+        once: false, // Whether animation should happen only once
+        mirror: true // Allow animations to occur while scrolling up
+    });
+</script>
+
+{% endblock %}

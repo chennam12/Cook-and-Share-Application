@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+    <h1 class="text-white">{{ recipe.title }}</h1>
+    <p class="text-white">By {{ recipe.author.username }} on {{ recipe.created_at|date:"F j, Y" }}</p>
+
+    <h4 class="text-white">Description</h4>
+    <p class="text-white">{{ recipe.description }}</p>
+
+    <h4 class="text-white">Ingredients</h4>
+    <ul class="text-white">
+        {% for ingredient in recipe.ingredients.splitlines %}
+        <li>{{ ingredient }}</li>
+        {% endfor %}
+    </ul>
+
+    <h4 class="text-white">Instructions</h4>
+    <ol class="text-white">
+        {% for instruction in recipe.instructions.splitlines %}
+        <li>{{ instruction }}</li>
+        {% endfor %}
+    </ol>
+
+    <!-- Video and Image Side-by-Side with Matched Heights -->
+    <div class="row mb-4 d-flex align-items-stretch">
+        {% if recipe.video %}
+        <div class="col-md-6 d-flex">
+            <div class="embed-responsive embed-responsive-16by9 w-100">
+                <video controls class="w-100 h-100">
+                    <source src="{{ recipe.video.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+        {% endif %}
+        {% if recipe.image %}
+        <div class="col-md-6 d-flex">
+            <div class="w-100 h-100">
+                <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}"
+                    class="img-fluid rounded shadow-sm w-100 h-100" style="object-fit: cover;">
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <button id="likeButton" class="btn btn-outline-white btn-md">
+        👍 Like ({{ recipe.likes.count }})
+    </button>
+
+    <!-- Container for the emoji explosion effect -->
+    <div id="emojiBlastContainer"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none;"></div>
+
+    <h4 class="mt-5 text-white">Comments</h4>
+    <ul class="list-group">
+        {% for comment in comments %}
+        <li class="list-group-item">
+            <strong>{{ comment.user.username }}:</strong> {{ comment.content }}
+            <br>
+            <small class="text-muted">{{ comment.created_at|date:"F j, Y, g:i a" }}</small>
+        </li>
+        {% empty %}
+        <li class="list-group-item">No comments yet.</li>
+        {% endfor %}
+    </ul>
+
+    {% if user.is_authenticated %}
+    <form method="POST" class="mt-4" action="{% url 'add_comment' recipe.pk %}">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="content" class="text-white">Add a Comment</label>
+            <textarea class="form-control" id="content" name="content" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-md">Submit Comment</button>
+    </form>
+    {% endif %}
+</div>
+
+<style>
+    /* Match heights of video and image containers */
+    .row.d-flex.align-items-stretch {
+        display: flex;
+        align-items: stretch;
+    }
+
+    .col-md-6.d-flex {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .embed-responsive,
+    img {
+        height: 100%;
+        /* Ensures the height matches the tallest sibling element */
+        width: 100%;
+        /* Maintain responsiveness */
+        object-fit: cover;
+        /* Ensures the image/video doesn't stretch */
+    }
+</style>
+
+
+{% endblock %}

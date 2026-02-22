@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-center mb-4 text-white">Recipes</h1>
+
+    <!-- Search Bar -->
+    <div class="row mb-4">
+        <div class="col-md-8 offset-md-2">
+            <input type="text" id="searchBar" class="form-control" placeholder="Search for a recipe..."
+                onkeyup="filterRecipes()">
+        </div>
+    </div>
+
+    <!-- Recipe List -->
+    <div class="row" id="recipeList">
+        {% for recipe in recipes %}
+        <div class="col-lg-4 col-md-6 mb-4 recipe-card">
+            <div class="card h-100 d-flex flex-column">
+                <div class="card-body flex-grow-1">
+                    <h5 class="card-title">{{ recipe.title }}</h5>
+                    <p class="card-text">{{ recipe.description|truncatewords:20 }}</p>
+                </div>
+                <div class="row">
+                <div class="text-center col-md-4 mb-2">
+                    <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-primary btn-md">View Recipe</a>
+                </div>
+                {% if request.user == recipe.author %}
+                <div class="col-md-8">
+                    <a href="{% url 'edit_recipe' recipe.pk %}" class="btn btn-warning">Edit Recipe</a>
+                    <form action="{% url 'delete_recipe' recipe.pk %}" method="POST" class="d-inline-block">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Delete Recipe</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+                <div class="card-footer text-muted">
+                    By {{ recipe.author.username }} on {{ recipe.created_at|date:"F j, Y" }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- JavaScript to handle search functionality -->
+<script>
+    function filterRecipes() {
+        var query = document.getElementById('searchBar').value;
+        var recipeList = document.getElementById('recipeList');
+
+        // Send AJAX request to the server to fetch filtered results
+        fetch(`/search/?q=${query}`)
+            .then(response => response.json())
+            .then(data => {
+                // Clear the recipe list
+                recipeList.innerHTML = '';
+
+                // Loop through the filtered recipes and append them
+                data.recipes.forEach(function (recipe) {
+                    var card = `
+                        <div class="col-lg-4 col-md-6 mb-4 recipe-card">
+                            <div class="card h-100 d-flex flex-column">
+                                <div class="card-body flex-grow-1">
+                                    <h5 class="card-title">${recipe.title}</h5>
+                                    <p class="card-text">${recipe.description}</p>
+                                </div>
+                                <div class="mt-auto">
+                                    <a href="/recipe/${recipe.id}/" class="btn btn-primary btn-md">View Recipe</a>
+                                </div>
+                                <div class="card-footer text-muted">
+                                    By ${recipe.author} on ${recipe.created_at}
+                                </div>
+                            </div>
+                        </div>`;
+                    recipeList.innerHTML += card;
+                });
+            });
+    }
+</script>
+{% endblock %}

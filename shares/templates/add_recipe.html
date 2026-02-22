@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <h1 class="text-center text-white">Add a New Recipe</h1>
+    <form method="POST" enctype="multipart/form-data" class="mt-4">
+        {% csrf_token %}
+        <div class="form-group">
+            <label class="text-white" for="title">Title</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label class="text-white" for="description">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label class="text-white" for="ingredients">Ingredients</label>
+            <textarea class="form-control" id="ingredients" name="ingredients" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label class="text-white" for="instructions">Instructions</label>
+            <textarea class="form-control" id="instructions" name="instructions" rows="5" required></textarea>
+        </div>
+        <div class="form-group">
+            <label class="text-white" for="video">Video (optional)</label>
+            <input type="file" class="form-control" id="video" name="video">
+        </div>
+        <div class="form-group">
+            <label class="text-white" for="image">Image</label> <!-- Added image upload field -->
+            <input type="file" class="form-control" id="image" name="image">
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary btn-md mt-3">Submit Recipe</button>
+        </div>
+        
+    </form>
+</div>
+
+{% endblock %}

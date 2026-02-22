@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4 text-white">Edit Recipe</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label class="text-white" for="title">Title</label>
+            <input type="text" id="title" name="title" class="form-control" value="{{ recipe.title }}" required>
+        </div>
+        <div class="form-group">
+            <label class="text-white" for="description">Description</label>
+            <textarea id="description" name="description" class="form-control" rows="3"
+                required>{{ recipe.description }}</textarea>
+        </div>
+        <div class="form-group">
+            <label class="text-white" for="ingredients">Ingredients</label>
+            <textarea id="ingredients" name="ingredients" class="form-control" rows="5"
+                required>{{ recipe.ingredients }}</textarea>
+        </div>
+        <div class="form-group">
+            <label class="text-white" for="instructions">Instructions</label>
+            <textarea id="instructions" name="instructions" class="form-control" rows="5"
+                required>{{ recipe.instructions }}</textarea>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+        <!-- Video Section -->
+        <div class="form-group">
+            <label class="text-white" for="video">Video (optional)</label>
+            <input type="file" id="video" name="video" class="form-control mt-2">
+            {% if recipe.video %}
+            <p class="text-white">Current Video:</p>
+            <video controls style="width: 300px; height: 300px;">
+                <source src="{{ recipe.video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <p class="text-white">Video Path: {{ recipe.video.name }}</p>
+            {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+        <!-- Image Section -->
+        <div class="form-group">
+            <label class="text-white" for="image">Image (optional)</label>
+            <input type="file" id="image" name="image" class="form-control mt-2">
+            {% if recipe.image %}
+            <p class="text-white">Current Image:</p>
+            <img src="{{ recipe.image.url }}" alt="Recipe Image" style="width: 300px; height: 300px;" class="img-fluid">
+            <p class="text-white">Image Path: {{ recipe.image.name }}</p>
+            {% endif %}
+        </div>
+        </div>
+</div>
+        <div class="text-center">
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
